@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Letter</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap');
+
+    body {
+        background: linear-gradient(to bottom right, #ffeaf5, #e4f3ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+    .container {
+        position: relative;
+        width: 300px;
+        height: 220px;
+        cursor: pointer;
+    }
+    .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: pink;
+        border: 2px solid #ff99cc;
+        border-radius: 5px;
+        overflow: hidden;
+        z-index: 2;
+    }
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: #ffb6c1;
+        clip-path: polygon(0 0, 50% 100%, 100% 0);
+        transform-origin: top;
+        transition: transform 0.3s ease-in-out;
+        z-index: 3;
+    }
+    .stamp {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lips_icon.svg/1024px-Lips_icon.svg.png') no-repeat center/cover;
+    }
+    .letter {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 85%;
+        max-width: 800px;
+        background: #fffdf5;
+        border: 6px solid #ffb6c1;
+        padding: 40px 30px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.1s ease-in-out;
+        z-index: 10;
+        font-family: 'Dancing Script', cursive;
+        font-size: 20px;
+        line-height: 1.8;
+        text-align: justify;
+
+        /* Cutesy background pattern */
+        background-image:
+            url('https://i.imgur.com/2xJdL0h.png'), /* top left hearts */
+            url('https://i.imgur.com/yF6VJwQ.png'); /* bottom right ribbon */
+        background-repeat: no-repeat, no-repeat;
+        background-position: top 10px left 10px, bottom 10px right 10px;
+        background-size: 80px, 100px;
+    }
+    .letter p {
+        text-indent: 40px;
+        margin-bottom: 20px;
+    }
+    .letter.show {
+        position: static;
+        transform: scale(1);
+        margin: 20px auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="envelopeContainer">
+    <div class="envelope"></div>
+    <div class="flap" id="flap"></div>
+    <div class="stamp"></div>
+</div>
+
+<div class="letter" id="letter">
+    <p>Hi, let me start by saying sorry I know I’ve been rude and cold towards u. I keep ignoring you and your attempts to fix what we have. I’m so overwhelmed with what’s happening around me, tas yung mga kinakaharap mo din. I’ll chunk this letter for better understanding, first I want to discuss what’s my issue with you, things that I can’t seem to tell you honestly and directly. Lately kasi nararamdaman kung bumabalik kna nmn sa dati, nagpapadala kna nmn sa mga negative thoughts sa utak mo. Hindi ka din mkausap ng maayos minsan cause u seem lost in your thoughts, wla ding saysay mga pinagsasabi ko sayo kasi at the end of the day pinanghihinaan ka pa din ng loob. U don’t trust yourself and your capabilities kaya ang bilis mong mahatak ng mga negative thoughts about your acads and it kinda disappoint me kasi bumabalik na nmn tayo sa dati.</p>
+    <p>Second is yung sa rs naman natin, hindi ko alam pero puro na tayo away, laging hindi pagkakaintindihan tas mag aayos sandali tas away ulit. Ganon na routine ng rs natin magulo na, mas lalo pang gugulo yan pag nabusy tayo pareho. Ewanq naguguluhan na din ako sa meron tayo, gusto kong pag usapan ng maayos toh at baguhin yung dynamic ng rs natin.</p>
+    <p>And lastly, yung issue ko sa sarili ko. I know u miss the old me, yung sobra kung mag alala sayo pero hindi ko na din kaya yun while I’m suffering also. I’m also lost and I’m still adjusting and finding myself from the circumstances that happened in my family. I might appear like I’m already over about it but sometimes it still stings. That’s why I’m mad at you, cause u can’t handle ur own problems at ang dali mong magpaapekto. Pano pagganito, na pareho tayong may pinoproblema sino na magcocomfort sayo niyan? Sino na mag aadvise sayo? I want u to be strong enough to overcome your problems but not tough enough to be heartless.</p>
+    <p>Kaya sana po wag kna maging pessimistic and put your goals on track. I’m sorry kung I’m distant, rude and cold towards u, I can’t help it kusang lumalabas. I don’t have excuses for that so I’m sorry. I’m sorry for everything. I’m really sorry, if this letter contains a lot of grammatical error pgpasensyahan mo na, inaantok nko eh slurred words fill my vision.</p>
+    <p>Give me 2 days of no contact I’ll just clear my head and pag okay na let’s again. After 2 days tsaka ko na babasahin reply mo okay. Let’s talk on aug 11, but for the meantime I’ll restrict u muna, and please no other vidoes on tiktok except videos for streak hangga’t di pa tapos yung 2 days okay. Yun lng, finish your task okay and submit it on time wag i-cramm. Happy monthsarry again, Iloveyouu lovelotss &lt;333</p>
+</div>
+
+<script>
+    const flap = document.getElementById('flap');
+    const letter = document.getElementById('letter');
+    const container = document.getElementById('envelopeContainer');
+
+    container.addEventListener('click', () => {
+        flap.style.transform = 'rotateX(180deg)';
+        setTimeout(() => {
+            container.style.display = 'none';
+            letter.classList.add('show');
+        }, 200);
+    });
+</script>
+
+</body>
+</html>
